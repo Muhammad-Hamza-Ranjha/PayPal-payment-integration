@@ -1,70 +1,112 @@
-# Getting Started with Create React App
+# PayPal LMS Payment Integration
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack payment integration for premium LMS access using PayPal.
 
-## Available Scripts
+## Features
+- ✅ PayPal Smart Payment Buttons (PayPal, Pay Later, Debit/Credit Card)
+- ✅ Secure backend API with Express and PayPal SDK
+- ✅ React frontend with access control
+- ✅ Sandbox environment for testing
 
-In the project directory, you can run:
+## Quick Start
 
-### `npm start`
+### Prerequisites
+- Node.js installed
+- PayPal Developer account (for testing with real credentials)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Installation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Install Backend Dependencies**
+```bash
+cd server
+npm install
+```
 
-### `npm test`
+2. **Install Frontend Dependencies**
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Configuration
 
-### `npm run build`
+Create `server/.env` file with your PayPal credentials:
+```env
+PAYPAL_CLIENT_ID=your_sandbox_client_id_here
+PAYPAL_CLIENT_SECRET=your_sandbox_client_secret_here
+PORT=5555
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+> **Note:** Get your credentials from [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Running the Application
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. **Start Backend** (Terminal 1)
+```bash
+cd server
+npm start
+```
+Backend runs on `http://localhost:5555`
 
-### `npm run eject`
+2. **Start Frontend** (Terminal 2)
+```bash
+npm start
+```
+Frontend runs on `http://localhost:3000`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## How It Works
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. User visits the Premium LMS Course page
+2. Clicks on a PayPal payment button
+3. Backend creates a PayPal order ($100 USD)
+4. User completes payment via PayPal
+5. Backend captures the payment
+6. Frontend unlocks premium content
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## API Endpoints
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- `POST /api/orders` - Create a new PayPal order
+- `POST /api/orders/:orderID/capture` - Capture payment after approval
 
-## Learn More
+## Tech Stack
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Backend:**
+- Node.js + Express
+- PayPal Checkout Server SDK
+- CORS enabled
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**Frontend:**
+- React 19
+- @paypal/react-paypal-js
 
-### Code Splitting
+## Project Structure
+```
+payment/
+├── server/              # Backend API
+│   ├── index.js        # Express server + PayPal integration
+│   └── package.json
+├── src/
+│   ├── components/
+│   │   └── PayPalCheckout.js    # PayPal button component
+│   ├── pages/
+│   │   └── PremiumContent.js    # Premium course page
+│   └── App.js
+└── package.json
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Testing
 
-### Analyzing the Bundle Size
+Use PayPal Sandbox test accounts to simulate payments without real money:
+1. Create test accounts in [PayPal Sandbox](https://developer.paypal.com/dashboard/accounts)
+2. Use test buyer account to complete payments
+3. Verify transactions in PayPal Sandbox dashboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Next Steps
 
-### Making a Progressive Web App
+- [ ] Add database to persist payment records
+- [ ] Implement user authentication
+- [ ] Add webhook handling for payment notifications
+- [ ] Switch to Live environment for production
+- [ ] Add comprehensive error handling
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## License
+MIT
